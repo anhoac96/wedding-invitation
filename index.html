@@ -41,7 +41,7 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 1040px;
       margin: 0 auto;
     }
 
@@ -78,8 +78,8 @@
     /* Grid cards */
     .templates-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 30px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
       margin-bottom: 50px;
     }
 
@@ -160,7 +160,7 @@
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      margin-bottom: 12px;
+      margin-bottom: 20px;
     }
 
     .template-features {
@@ -359,7 +359,7 @@
       <p class="portal-tagline">WEDDING INVITATION PORTAL</p>
       <h1 class="portal-title">Ngọc Anh &amp; Ngọc An</h1>
       <p class="portal-desc">
-        Hệ thống thiệp cưới trực tuyến với 2 phong cách thiết kế riêng biệt. Tích hợp màn mở phong bì, âm nhạc lãng mạn, album ảnh Polaroid, bản đồ Google Maps và giao diện tối ưu di động.
+        Hệ thống thiệp cưới trực tuyến tích hợp màn mở phong bì, âm nhạc lãng mạn, album ảnh, bản đồ Google Maps và giao diện tối ưu di động.
       </p>
     </header>
 
@@ -374,21 +374,28 @@
         <div class="template-card-body">
           <h2 class="template-name">Mai Lan Trắng</h2>
           <p class="template-tag">Tối Giản • Thanh Lịch • Xanh Olive &amp; Kem</p>
-          <ul class="template-features">
-            <li>Phong cách Minimalist thanh thoát, hiện đại chuẩn Chung Đôi</li>
-            <li>Dấu sáp niêm phong xanh olive dập nổi nhành mộc lan</li>
-            <li>Khung vòm hoa nghệ thuật Arch Window lãng mạn</li>
-            <li>Khối thông tin Lễ Thành Hôn &amp; Bữa Cơm Thân Mật</li>
-            <li>Album ảnh cưới 2x2 tích hợp Lightbox phóng to</li>
-            <li>Chỉ đường Google Maps Tư gia Nhà Trai &amp; Nhà Gái</li>
-          </ul>
           <div class="template-card-actions">
             <a href="mau-thiep-mai-lan-trang/" class="btn-view-demo">XEM MẪU MAI LAN TRẮNG &rarr;</a>
           </div>
         </div>
       </div>
 
-      <!-- Mẫu 2: Nhật Bình Truyền Thống -->
+      <!-- Mẫu 2: Thiệp Nhà Gái -->
+      <div class="template-card">
+        <div class="template-card-thumb">
+          <span class="template-badge badge-olive">Mẫu Nhà Gái • Mai Lan Trắng</span>
+          <img src="anh/1.jpg" alt="Thiệp Nhà Gái">
+        </div>
+        <div class="template-card-body">
+          <h2 class="template-name">Thiệp Nhà Gái</h2>
+          <p class="template-tag">Mai Lan Trắng • Sổ Lưu Bút &amp; Hộp Quà</p>
+          <div class="template-card-actions">
+            <a href="mau-thiep-nha-gai/" class="btn-view-demo">XEM THIỆP NHÀ GÁI &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mẫu 3: Nhật Bình Truyền Thống -->
       <div class="template-card">
         <div class="template-card-thumb">
           <span class="template-badge badge-red">Mẫu Truyền Thống Á Đông</span>
@@ -397,14 +404,6 @@
         <div class="template-card-body">
           <h2 class="template-name">Nhật Bình Cổ Truyền</h2>
           <p class="template-tag">Cổ Phục Hoàng Gia • Đỏ Song Hỷ • Á Đông</p>
-          <ul class="template-features">
-            <li>Họa tiết cổ phục Nhật Bình, rực rỡ sắc đỏ hoàng gia</li>
-            <li>Hiệu ứng Parallax đa tầng: Quạt, Mây tơ, Đèn lồng, Chữ Hỷ</li>
-            <li>Khung thiệp 4 góc văn hoa truyền thống</li>
-            <li>Album ảnh cưới 2x2 tích hợp Lightbox toàn màn hình</li>
-            <li>Chỉ đường Google Maps Nhà Trai &amp; Nhà Gái</li>
-            <li>Lời cảm ơn &amp; thông điệp chúc phúc từ hai gia đình</li>
-          </ul>
           <div class="template-card-actions">
             <a href="mau-thiep-nhat-binh/" class="btn-view-demo btn-red">XEM MẪU NHẬT BÌNH &rarr;</a>
           </div>
@@ -424,6 +423,7 @@
           <label for="selectTemplate">1. Chọn mẫu thiệp</label>
           <select id="selectTemplate" class="form-control">
             <option value="mau-thiep-mai-lan-trang/">Mẫu Mai Lan Trắng (Tối giản thanh lịch)</option>
+            <option value="mau-thiep-nha-gai/">Thiệp Nhà Gái (Mai Lan Trắng • Có Sổ Lưu Bút &amp; Hộp Quà)</option>
             <option value="mau-thiep-nhat-binh/">Mẫu Nhật Bình (Cổ phục truyền thống)</option>
           </select>
         </div>

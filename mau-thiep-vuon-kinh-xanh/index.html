@@ -13,7 +13,7 @@
   <meta property="og:title" content="Ngọc Anh &amp; Ngọc An - Thiệp Cưới Vườn Kính Xanh">
   <meta property="og:description"
     content="Kính mời quý khách tới tham dự lễ thành hôn của Nguyễn Ngọc Anh &amp; Trần Thị Ngọc An">
-  <meta property="og:image" content="../anh/1.jpg">
+  <meta property="og:image" content="../anh/thumb/1.jpg">
   <meta property="og:type" content="website">
 
   <!-- Google Fonts Fallback & Local Fonts -->
@@ -23,7 +23,7 @@
     href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700&family=Ms+Madi&family=Viaoda+Libre&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=20261202-3">
+  <link rel="stylesheet" href="css/style.css?v=20261214">
 </head>
 
 <body class="locked">
@@ -235,16 +235,16 @@
 
             <div class="gallery-cards-grid">
               <div class="gallery-card-item" data-index="0">
-                <img src="../anh/1.jpg" alt="Ảnh cưới 1" loading="lazy">
+                <img src="../anh/thumb/1.jpg" alt="Ảnh cưới 1" loading="lazy" decoding="async">
               </div>
               <div class="gallery-card-item" data-index="1">
-                <img src="../anh/2.jpg" alt="Ảnh cưới 2" loading="lazy">
+                <img src="../anh/thumb/2.jpg" alt="Ảnh cưới 2" loading="lazy" decoding="async">
               </div>
               <div class="gallery-card-item" data-index="2">
-                <img src="../anh/3.jpg" alt="Ảnh cưới 3" loading="lazy">
+                <img src="../anh/thumb/3.jpg" alt="Ảnh cưới 3" loading="lazy" decoding="async">
               </div>
               <div class="gallery-card-item" data-index="3">
-                <img src="../anh/4.jpg" alt="Ảnh cưới 4" loading="lazy">
+                <img src="../anh/thumb/4.jpg" alt="Ảnh cưới 4" loading="lazy" decoding="async">
                 <div class="gallery-more-overlay">+ 14</div>
               </div>
             </div>
@@ -323,13 +323,24 @@
     <button class="lightbox-nav-arrow next" id="nextLightboxBtn" aria-label="Ảnh sau">&#10095;</button>
 
     <div class="lightbox-content-wrap">
-      <img src="../anh/1.jpg" alt="Ảnh cưới phóng to" class="lightbox-main-img" id="lightboxActiveImg">
+      <div class="lightbox-stage">
+        <img src="../anh/thumb/1.jpg" alt="Ảnh cưới phóng to" class="lightbox-main-img" id="lightboxActiveImg">
+        <div class="lightbox-loader" id="lightboxLoader" aria-live="polite">
+          <div class="lightbox-spinner"></div>
+          <span>Đang tải ảnh gốc...</span>
+        </div>
+        <div class="lightbox-error-box" id="lightboxErrorBox">
+          <span>Mạng chậm nên chưa tải được ảnh này.</span>
+          <button type="button" class="lightbox-retry-btn" id="lightboxRetryBtn">Thử tải lại</button>
+        </div>
+      </div>
       <div style="text-align:center;color:#ffffff;font-size:13px;margin-top:8px" id="lightboxCounter">1 / 18</div>
     </div>
   </div>
 
   <!-- Main Interaction Script -->
-  <script src="js/main.js?v=20261202"></script>
+  <script src="../js/lightbox-gallery.js?v=20261214"></script>
+  <script src="js/main.js?v=20261214"></script>
 </body>
 
 </html>

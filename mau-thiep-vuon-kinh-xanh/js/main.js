@@ -9,7 +9,10 @@ const weddingPhotos = [
   '../anh/7.jpg', '../anh/8.jpg', '../anh/9.jpg', '../anh/10.jpg', '../anh/11.jpg', '../anh/12.jpg',
   '../anh/13.jpg', '../anh/14.jpg', '../anh/15.jpg', '../anh/16.jpg', '../anh/17.jpg', '../anh/18.jpg'
 ];
-let currentPhotoIdx = 0;
+const thumbPhotos = [
+  '../anh/thumb/1.jpg', '../anh/thumb/2.jpg', '../anh/thumb/3.jpg', '../anh/thumb/4.jpg'
+];
+let lightboxController = null;
 
 // 2. DOM Elements
 const envelopeScreen = document.getElementById('envelopeScreen');
@@ -79,6 +82,10 @@ function openEnvelope() {
       console.log('Audio autoplay prevented by browser policy:', err);
     });
   }
+
+  if (lightboxController) {
+    lightboxController.startPreload();
+  }
 }
 
 // Auto-open if ?open=1 parameter is present
@@ -111,64 +118,17 @@ if (musicToggleBtn && weddingAudio) {
   });
 }
 
-// 6. Lightbox Gallery Controller
-const lightboxModal = document.getElementById('lightboxModal');
-const lightboxActiveImg = document.getElementById('lightboxActiveImg');
-const lightboxCounter = document.getElementById('lightboxCounter');
-const galleryItems = document.querySelectorAll('.gallery-card-item');
-
-function openLightbox(idx) {
-  currentPhotoIdx = idx;
-  if (lightboxActiveImg) lightboxActiveImg.src = weddingPhotos[currentPhotoIdx];
-  if (lightboxCounter) lightboxCounter.textContent = `${currentPhotoIdx + 1} / ${weddingPhotos.length}`;
-  if (lightboxModal) lightboxModal.classList.add('active');
-}
-
-galleryItems.forEach(card => {
-  card.addEventListener('click', () => {
-    const idx = parseInt(card.getAttribute('data-index') || '0', 10);
-    openLightbox(idx);
+// 6. Lightbox Gallery Controller (with sequential background preload & spinner)
+if (typeof window.initWeddingLightbox === 'function') {
+  lightboxController = window.initWeddingLightbox({
+    photos: weddingPhotos,
+    thumbPhotos: thumbPhotos,
+    itemSelector: '.gallery-card-item'
   });
-});
 
-const closeLightboxBtn = document.getElementById('closeLightboxBtn');
-if (closeLightboxBtn) {
-  closeLightboxBtn.addEventListener('click', () => {
-    if (lightboxModal) lightboxModal.classList.remove('active');
-  });
+  if (urlParams.get('open') === '1') {
+    window.addEventListener('load', () => {
+      setTimeout(() => lightboxController && lightboxController.startPreload(), 1200);
+    });
+  }
 }
-
-const prevLightboxBtn = document.getElementById('prevLightboxBtn');
-if (prevLightboxBtn) {
-  prevLightboxBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    currentPhotoIdx = (currentPhotoIdx - 1 + weddingPhotos.length) % weddingPhotos.length;
-    if (lightboxActiveImg) lightboxActiveImg.src = weddingPhotos[currentPhotoIdx];
-    if (lightboxCounter) lightboxCounter.textContent = `${currentPhotoIdx + 1} / ${weddingPhotos.length}`;
-  });
-}
-
-const nextLightboxBtn = document.getElementById('nextLightboxBtn');
-if (nextLightboxBtn) {
-  nextLightboxBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    currentPhotoIdx = (currentPhotoIdx + 1) % weddingPhotos.length;
-    if (lightboxActiveImg) lightboxActiveImg.src = weddingPhotos[currentPhotoIdx];
-    if (lightboxCounter) lightboxCounter.textContent = `${currentPhotoIdx + 1} / ${weddingPhotos.length}`;
-  });
-}
-
-if (lightboxModal) {
-  lightboxModal.addEventListener('click', (e) => {
-    if (e.target === lightboxModal) {
-      lightboxModal.classList.remove('active');
-    }
-  });
-}
-
-window.addEventListener('keydown', (e) => {
-  if (!lightboxModal || !lightboxModal.classList.contains('active')) return;
-  if (e.key === 'ArrowLeft') prevLightboxBtn && prevLightboxBtn.click();
-  if (e.key === 'ArrowRight') nextLightboxBtn && nextLightboxBtn.click();
-  if (e.key === 'Escape') lightboxModal.classList.remove('active');
-});

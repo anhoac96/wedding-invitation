@@ -1,4 +1,16 @@
 {
+  "redirects": [
+    {
+      "source": "/mau-thiep-mai-lan-trang",
+      "destination": "/thiep-mai-lan-trang/",
+      "permanent": true
+    },
+    {
+      "source": "/mau-thiep-mai-lan-trang/(.*)",
+      "destination": "/thiep-mai-lan-trang/$1",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/anh/(.*)",
